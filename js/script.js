@@ -5,7 +5,7 @@
    Format: new Date(tahun, bulanIndex0, tanggal, jam, menit, detik)
    Catatan: bulan 11 = Desember (karena Januari = 0).
 ================================================================ */
-const UNLOCK_DATE = new Date(2026, 11, 7, 0, 0, 0);
+const UNLOCK_DATE = new Date(2026, 11, 31, 0, 0, 0);
 const MUSIC_STORAGE_KEY = 'bgMusicState';
 
 function isFirstPage() {
