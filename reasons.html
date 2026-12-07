@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Reasons Why I Love You 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="blur-in-start">
+
+  <div id="floating-bg"></div>
+
+  <!-- titik navigasi kecil di atas: halaman 3 dari 4 -->
+  <nav class="page-nav" aria-label="Page navigation">
+    <a href="index.html" aria-label="Welcome" title="Welcome"></a>
+    <a href="gallery.html" aria-label="Photos" title="Photos"></a>
+    <a href="reasons.html" class="active" aria-label="100 Reasons" title="100 Reasons"></a>
+    <a href="letter.html" aria-label="Birthday Letter" title="Birthday Letter"></a>
+  </nav>
+
+  <!-- ================================================================
+       HALAMAN 3 — 100 REASONS WHY I LOVE YOU
+  ================================================================= -->
+  <section id="reasons-page" class="page">
+    <h2 class="reasons-heading">100 reasons why I love you <span class="heart">💙</span></h2>
+    <p class="reasons-sub">Tap a photo to see it bigger!</p>
+
+    <!-- ============================================================
+         BARIS FOTO GANTUNG (ala jemuran/clothesline)
+         Klik salah satu foto buat lihat versi lebih besarnya.
+         Masih pakai DUMMY: photos/reason1.jpg s/d reason6.jpg
+         Timpa file-file itu nanti dengan foto asli kamu (nama
+         file harus sama), atau tambah/kurangi jumlah foto dengan
+         menambah/menghapus blok <div class="hang-photo"> di bawah.
+    ============================================================ -->
+    <div class="clothesline-wrap">
+      <div class="clothesline-rope"></div>
+
+      <div class="hanging-photos">
+        <div class="hang-photo" style="--tilt:-6deg; --drop:6px;">
+          <div class="clip clip-pink"></div>
+          <div class="mini-photo-frame frame-pink">
+            <!-- ⬇ GANTI FOTO DI SINI -->
+            <img src="photos/reason1.jpg" alt="reason photo 1">
+          </div>
+        </div>
+
+        <div class="hang-photo" style="--tilt:4deg; --drop:18px;">
+          <div class="clip clip-blue"></div>
+          <div class="mini-photo-frame frame-blue">
+            <!-- ⬇ GANTI FOTO DI SINI -->
+            <img src="photos/reason2.jpg" alt="reason photo 2">
+          </div>
+        </div>
+
+        <div class="hang-photo" style="--tilt:-3deg; --drop:2px;">
+          <div class="clip clip-lavender"></div>
+          <div class="mini-photo-frame frame-lavender">
+            <!-- ⬇ GANTI FOTO DI SINI -->
+            <img src="photos/reason3.jpg" alt="reason photo 3">
+          </div>
+        </div>
+
+        <div class="hang-photo" style="--tilt:5deg; --drop:14px;">
+          <div class="clip clip-pink"></div>
+          <div class="mini-photo-frame frame-pink">
+            <!-- ⬇ GANTI FOTO DI SINI -->
+            <img src="photos/reason4.jpg" alt="reason photo 4">
+          </div>
+        </div>
+
+        <div class="hang-photo" style="--tilt:-5deg; --drop:8px;">
+          <div class="clip clip-blue"></div>
+          <div class="mini-photo-frame frame-blue">
+            <!-- ⬇ GANTI FOTO DI SINI -->
+            <img src="photos/reason5.jpg" alt="reason photo 5">
+          </div>
+        </div>
+
+        <div class="hang-photo" style="--tilt:3deg; --drop:20px;">
+          <div class="clip clip-lavender"></div>
+          <div class="mini-photo-frame frame-lavender">
+            <!-- ⬇ GANTI FOTO DI SINI -->
+            <img src="photos/reason6.jpg" alt="reason photo 6">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         KONTAINER PASTEL BLUE — isi 100 alasannya
+         -----------------------------------------------------------
+         Edit teksnya langsung di bawah, tiap alasan itu satu <li>.
+         Kontainer ini auto-scroll pelan (lihat js/reasons.js) dan
+         berhenti sebentar begitu disentuh/di-hover/di-scroll manual.
+    ============================================================ -->
+    <div class="reasons-box" id="reasonsBox">
+
+      <ol class="reasons-list">
+        <li>The way I smile the second I see your name on my phone.</li>
+        <li>Your laugh, especially when you try to hold it back.</li>
+        <li>How you actually listen when I'm rambling about random things.</li>
+        <li>Your sleepy voice late at night.</li>
+        <li>How you send me random updates about your day.</li>
+        <li>You remember tiny things I told you weeks ago.</li>
+        <li>How comfortable it feels even when we are just quiet on a call.</li>
+        <li>Your terrible jokes that still make me laugh every time.</li>
+        <li>The way you react when I tease you.</li>
+        <li>How you always ask if I ate or slept properly.</li>
+        <li>Your voice notes that I end up replaying.</li>
+        <li>How you never make me feel weird for being myself.</li>
+        <li>The reels and memes you send me at random hours.</li>
+        <li>You make boring days actually feel good.</li>
+        <li>How kind you are to everyone around you.</li>
+        <li>The way you get excited over little things.</li>
+        <li>Your honesty, even when something is hard to say.</li>
+        <li>How you still make time for me even on busy days.</li>
+        <li>Your hair when you don't even try to fix it.</li>
+        <li>How cute you get when you're shy on camera.</li>
+        <li>The way you say my name.</li>
+        <li>How you cheer me on when I'm stressed about something.</li>
+        <li>Your random late-night thoughts.</li>
+        <li>How you don't hold grudges over silly things.</li>
+        <li>The way you look when you're super focused on something.</li>
+        <li>How easy it is to talk to you about literally anything.</li>
+        <li>Your quirky little obsessions and hobbies.</li>
+        <li>The songs you send me that I end up looping all week.</li>
+        <li>How you notice when my mood is off from just one text.</li>
+        <li>You never let me feel like I'm bothering you.</li>
+        <li>How hard you try for the people you care about.</li>
+        <li>Your cute little habits when you're tired.</li>
+        <li>How we can talk for hours and it still feels like ten minutes.</li>
+        <li>The way you hype me up over the smallest wins.</li>
+        <li>Your patience with me when I overthink.</li>
+        <li>How funny you are without even trying.</li>
+        <li>The screenshots and silly moments you save from our chats.</li>
+        <li>How you make me want to be a better person.</li>
+        <li>Your smile on video calls.</li>
+        <li>How you're not afraid to be goofy with me.</li>
+        <li>The way you defend the people you love.</li>
+        <li>How you always check if I got home safely.</li>
+        <li>Your good morning texts.</li>
+        <li>How you apologize sincerely and actually care.</li>
+        <li>The random selfies you send me out of nowhere.</li>
+        <li>How you make me laugh even when I'm in a bad mood.</li>
+        <li>Your big heart.</li>
+        <li>How you get annoyed in the cutest way possible.</li>
+        <li>The inside jokes only we understand.</li>
+        <li>How you still give me butterflies.</li>
+        <li>Your curiosity about everything.</li>
+        <li>How you ask about my day and actually want the whole story.</li>
+        <li>The way your voice gets softer when you're being sweet.</li>
+        <li>How you never act fake with me.</li>
+        <li>Your dramatic little replies over text.</li>
+        <li>How you trust me with things you don't tell other people.</li>
+        <li>The way you talk about things you're passionate about.</li>
+        <li>How you stay strong even on days when everything feels hard.</li>
+        <li>Your cozy late-night vibe on calls.</li>
+        <li>How you appreciate the small things I do.</li>
+        <li>The random photos of clouds, sunsets, or food you send me.</li>
+        <li>How you calm me down when my head is all over the place.</li>
+        <li>Your loyalty.</li>
+        <li>The cute nicknames we have for each other.</li>
+        <li>How hard you work toward your goals.</li>
+        <li>How you never judge me for my flaws.</li>
+        <li>The way you look at the screen when you're happy to see me.</li>
+        <li>How you can fix my whole day with one text.</li>
+        <li>Your empathy for other people.</li>
+        <li>How we can sit on a call doing our own things and it still feels nice.</li>
+        <li>The way you talk about your childhood and family.</li>
+        <li>How excited you get talking about us finally meeting.</li>
+        <li>Your messy sleep schedule.</li>
+        <li>How you never make me guess what you're feeling.</li>
+        <li>The sweet messages you write that I keep saved.</li>
+        <li>How you push me to do better without being harsh about it.</li>
+        <li>Your warmth, even through a screen.</li>
+        <li>How hanging up always feels too early.</li>
+        <li>The way you accidentally fall asleep on a call.</li>
+        <li>How you somehow understand my messy explanations.</li>
+        <li>Your sense of humor.</li>
+        <li>How you celebrate my good days like they're yours too.</li>
+        <li>The little things you notice that nobody else catches.</li>
+        <li>How you still put effort into us every day.</li>
+        <li>Your reactions when I send you something silly.</li>
+        <li>How you never let the distance feel like a reason to give up.</li>
+        <li>The way you plan all the things we'll do when we meet.</li>
+        <li>How patient you are when the Wi-Fi is slow or calls drop.</li>
+        <li>Your goodnight texts so I don't go to sleep feeling alone.</li>
+        <li>How watching things or hanging out online with you still feels like a real date.</li>
+        <li>The way you trust me when you're feeling down.</li>
+        <li>How you've never once made me feel hard to love.</li>
+        <li>How real everything feels with you, even online.</li>
+        <li>The fact that we haven't even met in person yet and you're still my favorite person.</li>
+        <li>How much I already look forward to seeing you in real life one day.</li>
+        <li>The way you fit right into my everyday life.</li>
+        <li>How loving you doesn't feel complicated at all.</li>
+        <li>Every side of you I've seen so far.</li>
+        <li>All the memories we still haven't made yet.</li>
+        <li>Just you being you, honestly.</li>
+      </ol>
+    </div>
+
+    <!-- tombol pindah halaman -->
+    <div class="page-buttons">
+      <a href="gallery.html" class="nav-btn secondary">&lt; back</a>
+      <a href="letter.html" class="nav-btn">keep going &lt;3</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LIGHTBOX — muncul pas foto gantung di klik, buat lihat
+       versi lebih besarnya
+  ============================================================ -->
+  <div class="lightbox-overlay" id="lightboxOverlay">
+    <button class="lightbox-close" id="lightboxClose" aria-label="close">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="enlarged photo">
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/reasons.js"></script>
+</body>
+
+</html>

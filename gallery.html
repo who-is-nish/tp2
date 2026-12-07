@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Favorite Pics of You 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="blur-in-start">
+
+  <div id="floating-bg"></div>
+
+  <!-- titik navigasi kecil di atas: halaman 2 dari 4 -->
+  <nav class="page-nav" aria-label="Page navigation">
+    <a href="index.html" aria-label="Welcome" title="Welcome"></a>
+    <a href="gallery.html" class="active" aria-label="Photos" title="Photos"></a>
+    <a href="reasons.html" aria-label="100 Reasons" title="100 Reasons"></a>
+    <a href="letter.html" aria-label="Birthday Letter" title="Birthday Letter"></a>
+  </nav>
+
+  <!-- ================================================================
+       HALAMAN 2 — INTERACTIVE PHOTO SLIDESHOW
+  ================================================================= -->
+  <section id="gallery" class="page">
+    <h2 class="gallery-heading">My Favorite Pics of You <span class="heart">🩷</span></h2>
+    <p class="gallery-sub">Tap a photo to see it bigger, or swipe for more!</p>
+
+    <div class="slideshow-wrap">
+
+      <!-- ⬇ GIF dekorasi kecil di pojok — masih DUMMY: assets/sparkle1.gif -->
+      <div class="corner-deco">
+        <img src="assets/sparkle1.gif" alt="sparkle decoration">
+      </div>
+
+      <div class="slide-stage">
+        <button class="arrow-btn" id="prevBtn" aria-label="previous photo">‹</button>
+
+        <div class="photo-stage" id="photoStage">
+          <div class="polaroid" id="polaroid">
+            <div class="photo-frame">
+              <!-- ⬇ FOTO-FOTO ASLI DIATUR LEWAT js/gallery.js
+                   (di array `photos` bagian atas file itu). -->
+              <img id="currentPhoto" src="photos/Photo1.png" alt="favorite photo 1">
+            </div>
+          </div>
+
+          <!-- ⬇ GIF dekorasi di sisi kiri-bawah polaroid —
+               masih DUMMY: assets/sparkle2.gif -->
+          <div class="bottom-left-deco">
+            <img src="assets/sparkle2.gif" alt="sparkle decoration">
+          </div>
+        </div>
+
+        <button class="arrow-btn" id="nextBtn" aria-label="next photo">›</button>
+      </div>
+
+      <p class="caption" id="currentCaption">Still one of my favorite pictures of you. I could stare at this smile all day.</p>
+
+      <div class="dots" id="dots">
+        <button class="dot active" data-index="0" aria-label="photo 1"></button>
+        <button class="dot" data-index="1" aria-label="photo 2"></button>
+        <button class="dot" data-index="2" aria-label="photo 3"></button>
+        <button class="dot" data-index="3" aria-label="photo 4"></button>
+        <button class="dot" data-index="4" aria-label="photo 5"></button>
+      </div>
+
+      <p class="counter" id="counter">photo 1 of 5</p>
+    </div>
+
+    <div class="page-buttons">
+      <a href="index.html" class="nav-btn secondary">&lt; back</a>
+      <a href="reasons.html" class="nav-btn">keep going &lt;3</a>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX — muncul pas foto di-tap buat lihat lebih besar -->
+  <div class="lightbox-overlay" id="lightboxOverlay">
+    <button class="lightbox-close" id="lightboxClose" aria-label="close">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="enlarged photo">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
