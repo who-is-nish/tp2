@@ -1,0 +1,450 @@
+/* ============================================================
+   MAGICAL GLOWING BOUQUET PAGE (bouquet.html)
+   Dark midnight-blue, black & violet atmosphere with glass UI
+============================================================ */
+
+body.bouquet-page{
+  background:
+    radial-gradient(circle at 50% 44%, rgba(64, 42, 118, 0.42) 0%, rgba(18, 22, 58, 0.72) 40%, #050611 85%),
+    linear-gradient(180deg, #04050e 0%, #0b0d24 52%, #130926 100%);
+  color: #f6f2ff;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+body.bouquet-page.site-locked .bouquet-stage,
+body.bouquet-page.site-locked #cursor-sparkles,
+body.bouquet-page.site-locked .secret-modal-overlay{
+  display: none !important;
+}
+
+/* Override nav dots visibility on dark background */
+body.bouquet-page .page-nav a{
+  background: rgba(230, 217, 255, 0.35);
+}
+
+body.bouquet-page .page-nav a.active{
+  background: #ff9fc7;
+  box-shadow: 0 0 12px rgba(255, 159, 199, 0.85);
+}
+
+/* Main full-viewport stage: full-screen 3D canvas with non-overlapping UI */
+.bouquet-stage{
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 580px;
+  overflow: hidden;
+}
+
+/* Ambient glowing nebula behind the bouquet */
+.bouquet-stage::before{
+  content: '';
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: min(76vw, 620px);
+  height: min(76vw, 620px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.08) 0%,
+    rgba(244, 114, 182, 0.06) 42%,
+    rgba(139, 92, 246, 0.04) 68%,
+    transparent 78%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: auraPulse 6s ease-in-out infinite;
+}
+
+.bouquet-stage.letter-open::before{
+  left: 34%;
+}
+
+@keyframes auraPulse{
+  0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.78; }
+  50%      { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+}
+
+#bouquet-canvas{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#bouquet-canvas:active{
+  cursor: grabbing;
+}
+
+#cursor-sparkles{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Top-left editorial header on desktop so center sky stays completely open for the bouquet */
+.bouquet-header{
+  position: absolute;
+  top: 42px;
+  left: 28px;
+  z-index: 10;
+  text-align: left;
+  max-width: 320px;
+  pointer-events: none;
+}
+
+.bouquet-title{
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  line-height: 1.12;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  margin-bottom: 4px;
+}
+
+.bouquet-subtitle{
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(11.5px, 1.3vw, 13px);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(230, 224, 255, 0.8);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* Compact bottom control bar clear of the bouquet and corner buttons */
+.bouquet-controls-wrap{
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 170px);
+  width: 100%;
+  pointer-events: none;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.45s ease;
+}
+
+.bouquet-stage.letter-open .bouquet-controls-wrap{
+  left: 34%;
+  max-width: min(52vw, 560px);
+}
+
+.bouquet-controls{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.magic-btn{
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  backdrop-filter: blur(12px);
+}
+
+.magic-btn.primary{
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.78), rgba(99, 102, 241, 0.82));
+  border-color: rgba(249, 168, 212, 0.55);
+  box-shadow:
+    0 8px 26px rgba(168, 85, 247, 0.35),
+    0 0 22px rgba(244, 114, 182, 0.28);
+}
+
+.magic-btn.primary:hover{
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 12px 30px rgba(168, 85, 247, 0.5),
+    0 0 28px rgba(244, 114, 182, 0.48);
+}
+
+.magic-btn.secondary{
+  color: #e9e4ff;
+  background: rgba(17, 22, 54, 0.68);
+  border-color: rgba(147, 197, 253, 0.35);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.magic-btn.secondary:hover{
+  transform: translateY(-3px);
+  background: rgba(30, 39, 88, 0.85);
+  border-color: rgba(147, 197, 253, 0.68);
+  box-shadow: 0 10px 26px rgba(59, 130, 246, 0.28);
+}
+
+.magic-btn.ghost{
+  color: rgba(224, 218, 255, 0.88);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.magic-btn.ghost:hover{
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.magic-btn:active{
+  transform: translateY(0) scale(0.98);
+}
+
+.bouquet-hint{
+  font-size: 12px;
+  color: rgba(212, 206, 245, 0.68);
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+/* Right-side Secret Letter Panel (next to the bouquet, typewriter like letter.html) */
+.secret-modal-overlay{
+  position: fixed;
+  top: 50%;
+  right: 32px;
+  transform: translateY(-50%);
+  width: min(42vw, 460px);
+  max-height: calc(100dvh - 110px);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.secret-modal-overlay.open{
+  opacity: 1;
+  pointer-events: all;
+}
+
+.secret-modal-card{
+  position: relative;
+  width: 100%;
+  padding: 32px 26px 26px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(236, 72, 153, 0.14), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.16), transparent 55%),
+    linear-gradient(160deg, rgba(16, 20, 48, 0.90), rgba(10, 11, 28, 0.94));
+  border: 1.5px solid rgba(216, 180, 254, 0.35);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.68),
+    0 0 38px rgba(139, 92, 246, 0.20);
+  backdrop-filter: blur(14px);
+  color: #f5f2ff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(28px) scale(0.96);
+  filter: blur(6px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.secret-modal-overlay.open .secret-modal-card{
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+}
+
+.secret-close{
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e9e4ff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.secret-close:hover{
+  transform: scale(1.1) rotate(90deg);
+  background: rgba(244, 114, 182, 0.25);
+}
+
+.secret-ornament{
+  font-size: 24px;
+  margin-bottom: -2px;
+}
+
+.secret-heading{
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 600;
+  color: #fbcfe8;
+}
+
+.secret-letter-box{
+  width: 100%;
+  max-height: min(46dvh, 330px);
+  overflow-y: auto;
+  text-align: left;
+  padding: 6px 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgba(241, 238, 255, 0.92);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 114, 182, 0.55) rgba(255, 255, 255, 0.05);
+}
+
+.secret-letter-box::-webkit-scrollbar{ width: 6px; }
+.secret-letter-box::-webkit-scrollbar-thumb{
+  background: rgba(244, 114, 182, 0.55);
+  border-radius: 10px;
+}
+
+#secretLetterText .secret-cursor{
+  display: inline-block;
+  width: 2px;
+  background: #f9a8d4;
+  margin-left: 2px;
+  animation: blink 0.8s step-end infinite;
+}
+
+.secret-signature{
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  color: #93c5fd;
+  align-self: flex-end;
+}
+
+/* Fallback message if WebGL or Three.js fails to initialize */
+.bouquet-fallback{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  max-width: 380px;
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(16, 20, 48, 0.88);
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  text-align: center;
+  color: #e9e4ff;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Tablet / mobile: center compact header at top & letter overlay cleanly */
+@media (max-width: 900px){
+  .bouquet-header{
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    max-width: 90vw;
+    width: 100%;
+  }
+
+  .bouquet-stage.letter-open::before,
+  .bouquet-stage.letter-open .bouquet-controls-wrap{
+    left: 50%;
+    max-width: 94vw;
+  }
+
+  .secret-modal-overlay{
+    top: 50%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: min(92vw, 450px);
+    max-height: 76dvh;
+    z-index: 950;
+  }
+
+  .secret-modal-card{
+    transform: translateY(16px) scale(0.95);
+  }
+
+  .secret-modal-overlay.open .secret-modal-card{
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px){
+  .bouquet-stage{
+    min-height: 560px;
+  }
+
+  .bouquet-header{
+    top: 34px;
+  }
+
+  .bouquet-title{
+    font-size: 22px;
+  }
+
+  .bouquet-subtitle{
+    font-size: 11px;
+  }
+
+  .bouquet-controls-wrap{
+    bottom: 68px;
+    max-width: 94vw;
+  }
+
+  .magic-btn{
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .bouquet-hint{
+    font-size: 10.5px;
+    max-width: 270px;
+  }
+
+  .secret-modal-card{
+    padding: 28px 20px 22px;
+  }
+
+  .secret-letter-box{
+    font-size: 13.5px;
+    max-height: 40dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .bouquet-stage::before,
+  .secret-modal-card,
+  .secret-modal-overlay,
+  #secretLetterText .secret-cursor{
+    animation: none !important;
+    transition: none !important;
+  }
+}
