@@ -22,7 +22,7 @@ function showSongDedicationPopup() {
   overlay.innerHTML = `
     <div class="dedication-card">
       <h2 class="dedication-heading" id="dedicationHeading">Jini Chini says</h2>
-      <p class="dedication-text">I dedicate this song to you 💖</p>
+      <p class="dedication-text"I relate this song to you 💖</p>
       <button type="button" class="nav-btn dedication-btn" id="dedicationOkBtn">Okay</button>
     </div>
   `;

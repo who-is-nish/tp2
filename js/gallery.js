@@ -182,13 +182,14 @@ polaroidEl.addEventListener('click', (e) => {
 
 polaroidEl.style.setProperty('--tilt', tilts[0]);
 
-if (typeof onSiteUnlocked === 'function') {
-  window.addEventListener('load', () => {
-    onSiteUnlocked(() => {
-      photos.slice(1).forEach((item) => {
-        const preload = new Image();
-        preload.src = item.src;
-      });
-    });
-  });
+// Ensure the first slide always matches photos[0] on initial load
+if (photoEl && photos[0] && photoEl.getAttribute('src') !== photos[0].src) {
+  photoEl.src = photos[0].src;
 }
+
+// Preload all gallery slides immediately so every photo appears instantly on first view
+photos.forEach((item) => {
+  const preload = new Image();
+  preload.decoding = 'async';
+  preload.src = item.src;
+});
