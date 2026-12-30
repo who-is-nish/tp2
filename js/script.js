@@ -5,8 +5,54 @@
    Format: new Date(tahun, bulanIndex0, tanggal, jam, menit, detik)
    Catatan: bulan 11 = Desember (karena Januari = 0).
 ================================================================ */
-const UNLOCK_DATE = new Date(2026, 11, 31, 0, 0, 0);
+const UNLOCK_DATE = new Date(2026, 11, 29, 0, 0, 0);
 const MUSIC_STORAGE_KEY = 'bgMusicState';
+const UNLOCK_ENTERED_KEY = 'surpriseEntered';
+const DEDICATION_POPUP_KEY = 'showSongDedication';
+
+function showSongDedicationPopup() {
+  if (document.getElementById('songDedicationOverlay')) return;
+
+  const overlay = document.createElement('div');
+  overlay.id = 'songDedicationOverlay';
+  overlay.className = 'dedication-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'dedicationHeading');
+  overlay.innerHTML = `
+    <div class="dedication-card">
+      <h2 class="dedication-heading" id="dedicationHeading">Jini Chini says</h2>
+      <p class="dedication-text">I dedicate this song to you 💖</p>
+      <button type="button" class="nav-btn dedication-btn" id="dedicationOkBtn">Okay</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  const okBtn = document.getElementById('dedicationOkBtn');
+
+  function closePopup() {
+    overlay.classList.remove('open');
+    document.removeEventListener('keydown', onKey);
+    setTimeout(() => overlay.remove(), 350);
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') closePopup();
+  }
+
+  okBtn.addEventListener('click', closePopup);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closePopup();
+  });
+  document.addEventListener('keydown', onKey);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      overlay.classList.add('open');
+      okBtn.focus();
+    });
+  });
+}
 
 function isFirstPage() {
   return /(?:^|\/)(?:index\.html)?$/i.test(window.location.pathname);
@@ -16,9 +62,17 @@ function isSiteUnlocked() {
   return Date.now() >= UNLOCK_DATE.getTime();
 }
 
+function hasEnteredSurprise() {
+  try {
+    return sessionStorage.getItem(UNLOCK_ENTERED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 let unlockCallbacks = [];
 function onSiteUnlocked(cb) {
-  if (isSiteUnlocked() && !document.body.classList.contains('site-locked')) {
+  if (isSiteUnlocked() && hasEnteredSurprise() && !document.body.classList.contains('site-locked')) {
     cb();
   } else {
     unlockCallbacks.push(cb);
@@ -26,7 +80,9 @@ function onSiteUnlocked(cb) {
 }
 
 (function initUnlockGate() {
-  if (isSiteUnlocked()) return;
+  // Even after the deadline passes, show the ready button on the very first visit
+  // of a session so clicking it unlocks browser audio playback cleanly.
+  if (isSiteUnlocked() && hasEnteredSurprise()) return;
 
   document.body.classList.add('site-locked');
 
@@ -97,18 +153,26 @@ function onSiteUnlocked(cb) {
   enterBtn.addEventListener('click', () => {
     enterBtn.disabled = true;
 
-    sessionStorage.setItem(MUSIC_STORAGE_KEY, JSON.stringify({
-      playing: true,
-      time: 0
-    }));
+    try {
+      sessionStorage.setItem(UNLOCK_ENTERED_KEY, '1');
+      sessionStorage.setItem(DEDICATION_POPUP_KEY, '1');
+      sessionStorage.setItem(MUSIC_STORAGE_KEY, JSON.stringify({
+        playing: true,
+        time: 0
+      }));
+    } catch { }
 
     if (typeof bgMusic !== 'undefined') {
+      if (bgMusic.readyState >= 1) {
+        bgMusic.currentTime = 0;
+      }
       bgMusic.play().then(() => {
         if (typeof removeAutoplayHint === 'function') removeAutoplayHint();
         if (typeof setMusicUI === 'function') setMusicUI(true);
         if (typeof saveMusicState === 'function') saveMusicState();
       }).catch(() => {
         if (typeof setMusicUI === 'function') setMusicUI(false);
+        if (typeof attachGestureAutoplay === 'function') attachGestureAutoplay();
       });
     }
 
@@ -130,6 +194,13 @@ function onSiteUnlocked(cb) {
     setTimeout(() => {
       gate.remove();
     }, 650);
+
+    try {
+      if (sessionStorage.getItem(DEDICATION_POPUP_KEY) === '1') {
+        sessionStorage.removeItem(DEDICATION_POPUP_KEY);
+        setTimeout(showSongDedicationPopup, 480);
+      }
+    } catch { }
   });
 
   function showUnlockButton() {
@@ -512,6 +583,12 @@ function startMusicAt(targetTime) {
 }
 
 onSiteUnlocked(() => {
+  try {
+    if (sessionStorage.getItem(DEDICATION_POPUP_KEY) === '1') {
+      sessionStorage.removeItem(DEDICATION_POPUP_KEY);
+      setTimeout(showSongDedicationPopup, 450);
+    }
+  } catch { }
   const latestState = JSON.parse(sessionStorage.getItem(MUSIC_STORAGE_KEY) || 'null');
   if (latestState) {
     if (latestState.playing) {
@@ -719,3 +796,14 @@ if (canvas) {
     onSiteUnlocked(startLetterCelebration);
   });
 }
+
+/* ================================================================
+   SPOTIFY-STYLE SYNCED LYRICS — auto-loaded on ALL pages
+================================================================= */
+(function loadSyncedLyrics() {
+  if (document.querySelector('script[src="js/lyrics.js"]')) return;
+  const s = document.createElement('script');
+  s.src = 'js/lyrics.js';
+  s.defer = true;
+  document.body.appendChild(s);
+})();
