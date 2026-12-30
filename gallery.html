@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="photos/Photo1.jpg" fetchpriority="high">
 </head>
 <body class="blur-in-start">
 
@@ -45,7 +46,7 @@
             <div class="photo-frame">
               <!-- ⬇ FOTO-FOTO ASLI DIATUR LEWAT js/gallery.js
                    (di array `photos` bagian atas file itu). -->
-              <img id="currentPhoto" src="photos/Photo1.png" alt="favorite photo 1">
+              <img id="currentPhoto" src="photos/Photo1.jpg" alt="favorite photo 1" loading="eager" fetchpriority="high" decoding="sync">
             </div>
           </div>
 
