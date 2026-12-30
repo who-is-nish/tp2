@@ -64,7 +64,7 @@ body.bouquet-page .page-nav a.active{
 }
 
 .bouquet-stage.letter-open::before{
-  left: 34%;
+  left: 46%;
 }
 
 @keyframes auraPulse{
@@ -145,8 +145,8 @@ body.bouquet-page .page-nav a.active{
 }
 
 .bouquet-stage.letter-open .bouquet-controls-wrap{
-  left: 34%;
-  max-width: min(52vw, 560px);
+  left: 46%;
+  max-width: min(40vw, 480px);
 }
 
 .bouquet-controls{
