@@ -154,6 +154,7 @@ Until the day I finally get to hand you a real bouquet in person, this little ga
       openBtn.setAttribute('aria-expanded', 'true');
       openBtn.textContent = 'Hide Secret Letter 💌';
       if (stage) stage.classList.add('letter-open');
+      document.body.classList.add('letter-open');
       if (onToggleLetter) onToggleLetter(true);
 
       stopTypewriter();
@@ -170,6 +171,7 @@ Until the day I finally get to hand you a real bouquet in person, this little ga
       openBtn.setAttribute('aria-expanded', 'false');
       openBtn.textContent = 'Reveal Secret Letter 💌';
       if (stage) stage.classList.remove('letter-open');
+      document.body.classList.remove('letter-open');
       if (onToggleLetter) onToggleLetter(false);
       if (lastFocused && typeof lastFocused.focus === 'function') {
         lastFocused.focus();
@@ -216,10 +218,14 @@ Until the day I finally get to hand you a real bouquet in person, this little ga
     let isLetterOpen = false;
     let targetLookX = 0;
     let currentLookX = 0;
+    let targetCamZoom = 1;
+    let currentCamZoom = 1;
 
     function updateLetterTargetX() {
       const w = canvasBox ? canvasBox.getBoundingClientRect().width : window.innerWidth;
-      targetLookX = (isLetterOpen && w > 900) ? 0.85 : 0;
+      const sideBySide = isLetterOpen && w > 900;
+      targetLookX = sideBySide ? 0.18 : 0;
+      targetCamZoom = sideBySide ? 1.16 : 1;
     }
 
     const canvas = document.getElementById('bouquet-canvas');
@@ -481,18 +487,20 @@ Until the day I finally get to hand you a real bouquet in person, this little ga
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
 
-      // Smooth orbit damping, left-shift when letter is open & gentle idle sway
+      // Smooth orbit damping, gentle center-gap framing when letter is open & idle sway
       currentAzimuth += (targetAzimuth - currentAzimuth) * 0.08;
       currentPolar += (targetPolar - currentPolar) * 0.08;
       currentLookX += (targetLookX - currentLookX) * 0.06;
+      currentCamZoom += (targetCamZoom - currentCamZoom) * 0.06;
       lookTarget.x = currentLookX;
 
       const idleOrbit = isDragging ? 0 : Math.sin(elapsed * 0.35) * 0.08;
       const theta = currentAzimuth + idleOrbit;
+      const activeDist = camDist * currentCamZoom;
 
-      camera.position.x = lookTarget.x + camDist * Math.sin(currentPolar) * Math.sin(theta);
-      camera.position.y = lookTarget.y + camDist * Math.cos(currentPolar);
-      camera.position.z = lookTarget.z + camDist * Math.sin(currentPolar) * Math.cos(theta);
+      camera.position.x = lookTarget.x + activeDist * Math.sin(currentPolar) * Math.sin(theta);
+      camera.position.y = lookTarget.y + activeDist * Math.cos(currentPolar);
+      camera.position.z = lookTarget.z + activeDist * Math.sin(currentPolar) * Math.cos(theta);
       camera.lookAt(lookTarget);
 
       // Reveal animation progress
