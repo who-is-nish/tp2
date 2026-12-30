@@ -5,7 +5,7 @@
    Format: new Date(tahun, bulanIndex0, tanggal, jam, menit, detik)
    Catatan: bulan 11 = Desember (karena Januari = 0).
 ================================================================ */
-const UNLOCK_DATE = new Date(2026, 11, 31, 0, 0, 0);
+const UNLOCK_DATE = new Date(2026, 11, 30, 0, 0, 0);
 const MUSIC_STORAGE_KEY = 'bgMusicState';
 const UNLOCK_ENTERED_KEY = 'surpriseEntered';
 const DEDICATION_POPUP_KEY = 'showSongDedication';
@@ -179,6 +179,9 @@ function onSiteUnlocked(cb) {
     gate.classList.add('unlocking');
 
     if (!isFirstPage()) {
+      if (typeof window.GateFireworks !== 'undefined') {
+        setTimeout(() => window.GateFireworks.stop(), 450);
+      }
       document.body.classList.add('blur-out');
       setTimeout(() => {
         window.location.href = 'index.html';
@@ -192,6 +195,9 @@ function onSiteUnlocked(cb) {
     unlockCallbacks = [];
 
     setTimeout(() => {
+      if (typeof window.GateFireworks !== 'undefined') {
+        window.GateFireworks.stop();
+      }
       gate.remove();
     }, 650);
 
@@ -220,6 +226,18 @@ function onSiteUnlocked(cb) {
     if (datePillEl) datePillEl.hidden = true;
 
     enterBtn.hidden = false;
+
+    if (typeof window.GateFireworks !== 'undefined') {
+      window.GateFireworks.start(gate);
+    } else {
+      gate.dataset.fireworksPending = '1';
+      if (!document.querySelector('script[src="js/fireworks.js"]')) {
+        const fwScript = document.createElement('script');
+        fwScript.src = 'js/fireworks.js';
+        fwScript.defer = true;
+        document.body.appendChild(fwScript);
+      }
+    }
   }
 
   function updateCountdown() {
